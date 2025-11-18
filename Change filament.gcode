@@ -153,15 +153,59 @@ G1 E-[new_retract_length_toolchange] F1800
 M106 P1 S255
 M400 S3
 
-G1 X70 F5000
-G1 X90 F3000
-G1 Y255 F4000
-G1 X105 F5000
-G1 Y265 F5000
-G1 X70 F10000
-G1 X100 F5000
-G1 X70 F10000
-G1 X100 F5000
+; ORIGINAL WIPE =================================
+;G1 X70 F5000
+;G1 X90 F3000
+;G1 Y255 F4000
+;G1 X105 F5000
+;G1 Y265 F5000
+;G1 X70 F10000
+;G1 X100 F5000
+;G1 X70 F10000
+;G1 X100 F5000
+; ===============================================
+
+; ==== NZOSX Nozzle Clean Routine ===============
+; n-shape
+G1 X70 Y263 F10000
+G1 Y265 F10000
+G1 X100 Y265 F10000
+G1 Y263 F10000
+G4 P70 ; pause at end of n (70ms)
+
+; z-shape
+G1 X70 Y265 F10000
+G1 X100 Y265 F10000
+G1 X70 Y263 F10000
+G1 X100 Y263 F10000
+G4 P70 ; pause at end of z (70ms)
+
+; o-shape
+G1 X70 Y264 F10000
+G1 Y265 F10000
+G1 X100 Y265 F10000
+G1 Y263 F10000
+G1 X70 Y263 F10000
+G1 Y264 F10000
+G4 P70 ; pause at end of o (70ms)
+
+; square
+G1 X70 Y263 F10000
+G1 Y265 F10000
+G1 X100 Y265 F10000
+G1 Y263 F10000
+G1 X70 Y263 F10000
+G4 P70 ; pause at end of square (70ms)
+
+; x-shape
+G1 X70 Y263 F10000
+G1 X100 Y265 F10000
+G1 X85 Y264 F10000
+G4 P100 ; pause at center, most dirty point
+G1 X70 Y265 F10000
+G1 X100 Y263 F10000
+G4 P70 ; final pause at the end (70ms)
+; ==== End NZOSX ================================
 
 G1 X70 F10000
 G1 X80 F15000

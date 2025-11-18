@@ -111,15 +111,59 @@ G0 Z5 F20000
 G1 X60 Y265
 G92 E0
 G1 E-0.5 F300 ; retrack more
-G1 X100 F5000; second wipe mouth
-G1 X70 F15000
-G1 X100 F5000
-G1 X70 F15000
-G1 X100 F5000
-G1 X70 F15000
-G1 X100 F5000
-G1 X70 F15000
-G1 X90 F5000
+; ORIGINAL WIPE =================================
+;G1 X100 F5000; second wipe mouth
+;G1 X70 F15000
+;G1 X100 F5000
+;G1 X70 F15000
+;G1 X100 F5000
+;G1 X70 F15000
+;G1 X100 F5000
+;G1 X70 F15000
+;G1 X90 F5000
+; ===============================================
+; ==== NZOSX Nozzle Clean Routine ===============
+; n-shape
+G1 X70 Y263 F10000
+G1 Y265 F10000
+G1 X100 Y265 F10000
+G1 Y263 F10000
+G4 P70 ; pause at end of n (70ms)
+
+; z-shape
+G1 X70 Y265 F10000
+G1 X100 Y265 F10000
+G1 X70 Y263 F10000
+G1 X100 Y263 F10000
+G4 P70 ; pause at end of z (70ms)
+
+; o-shape
+G1 X70 Y264 F10000
+G1 Y265 F10000
+G1 X100 Y265 F10000
+G1 Y263 F10000
+G1 X70 Y263 F10000
+G1 Y264 F10000
+G4 P70 ; pause at end of o (70ms)
+
+; square
+G1 X70 Y263 F10000
+G1 Y265 F10000
+G1 X100 Y265 F10000
+G1 Y263 F10000
+G1 X70 Y263 F10000
+G4 P70 ; pause at end of square (70ms)
+
+; x-shape
+G1 X70 Y263 F10000
+G1 X100 Y265 F10000
+G1 X85 Y264 F10000
+G4 P100 ; pause at center, most dirty point
+G1 X70 Y265 F10000
+G1 X100 Y263 F10000
+G4 P70 ; final pause at the end (70ms)
+; ==== End NZOSX ================================
+
 G0 X128 Y261 Z-1.5 F20000  ; move to exposed steel surface and stop the nozzle
 M104 S140 ; set temp down to heatbed acceptable
 M106 S255 ; turn on fan (G28 has turn off fan)
