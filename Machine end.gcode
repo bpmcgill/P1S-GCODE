@@ -13,7 +13,50 @@ M106 S0 ; turn off fan
 M106 P2 S0 ; turn off remote part cooling fan
 M106 P3 S0 ; turn off chamber cooling fan
 
-G1 X100 F12000 ; wipe
+; ==== NZOSX Nozzle Clean Routine (1st wipe) ====
+; n-shape
+G1 X60 Y262 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
+G4 P70 ; pause at end of n (70ms)
+
+; z-shape
+G1 X60 Y266 F10000
+G1 X110 Y266 F10000
+G1 X60 Y262 F10000
+G1 X110 Y262 F10000
+G4 P70 ; pause at end of z (70ms)
+
+; o-shape
+G1 X60 Y264 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
+G1 X60 Y262 F10000
+G1 Y264 F10000
+G4 P70 ; pause at end of o (70ms)
+
+G4 P1000 ; 1s dwell at mid-routine (after o-shape)
+
+; square
+G1 X60 Y262 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
+G1 X60 Y262 F10000
+G4 P70 ; pause at end of square (70ms)
+
+; x-shape
+G1 X60 Y262 F10000
+G1 X110 Y266 F10000
+G1 X85 Y264 F10000
+G4 P1000 ; 1s dwell at center scrub point for filament detachment
+G1 X60 Y266 F10000
+G1 X110 Y262 F10000
+G4 P70 ; final pause at the end (70ms)
+; ==== End NZOSX (1st wipe) =====================
+
 ; pull back filament to AMS
 M620 S255
 G1 X20 Y50 F12000
@@ -21,7 +64,51 @@ G1 Y-3
 T255
 G1 X65 F12000
 G1 Y265
-G1 X100 F12000 ; wipe
+
+; ==== NZOSX Nozzle Clean Routine (2nd wipe) ====
+; n-shape
+G1 X60 Y262 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
+G4 P70 ; pause at end of n (70ms)
+
+; z-shape
+G1 X60 Y266 F10000
+G1 X110 Y266 F10000
+G1 X60 Y262 F10000
+G1 X110 Y262 F10000
+G4 P70 ; pause at end of z (70ms)
+
+; o-shape
+G1 X60 Y264 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
+G1 X60 Y262 F10000
+G1 Y264 F10000
+G4 P70 ; pause at end of o (70ms)
+
+G4 P1000 ; 1s dwell at mid-routine (after o-shape)
+
+; square
+G1 X60 Y262 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
+G1 X60 Y262 F10000
+G4 P70 ; pause at end of square (70ms)
+
+; x-shape
+G1 X60 Y262 F10000
+G1 X110 Y266 F10000
+G1 X85 Y264 F10000
+G4 P1000 ; 1s dwell at center scrub point for filament detachment
+G1 X60 Y266 F10000
+G1 X110 Y262 F10000
+G4 P70 ; final pause at the end (70ms)
+; ==== End NZOSX (2nd wipe) =====================
+
 M621 S255
 M104 S0 ; turn off hotend
 
