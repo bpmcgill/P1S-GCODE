@@ -166,44 +166,55 @@ M400 S3
 ; ===============================================
 
 ; ==== NZOSX Nozzle Clean Routine ===============
+; UPDATED: NZOSX stroke increase and mid-run 1s dwell
+; Changelog:
+; - Increased X-range from X70..100 to X60..110 (+20mm stroke length)
+; - Increased Y-range from Y263..265 to Y262..266 (+2mm vertical stroke)
+; - Added 1s dwell (G4 P1000) after o-shape for mid-routine pause
+; - Added 1s dwell (G4 P1000) at X-shape center for better filament detachment
+; - Updated feedrates to F10000 for consistent long strokes
+; Purpose: Reduce oozing by increasing stroke coverage and allowing dwell time
+
 ; n-shape
-G1 X70 Y263 F10000
-G1 Y265 F10000
-G1 X100 Y265 F10000
-G1 Y263 F10000
+G1 X60 Y262 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
 G4 P70 ; pause at end of n (70ms)
 
 ; z-shape
-G1 X70 Y265 F10000
-G1 X100 Y265 F10000
-G1 X70 Y263 F10000
-G1 X100 Y263 F10000
+G1 X60 Y266 F10000
+G1 X110 Y266 F10000
+G1 X60 Y262 F10000
+G1 X110 Y262 F10000
 G4 P70 ; pause at end of z (70ms)
 
 ; o-shape
-G1 X70 Y264 F10000
-G1 Y265 F10000
-G1 X100 Y265 F10000
-G1 Y263 F10000
-G1 X70 Y263 F10000
+G1 X60 Y264 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
+G1 X60 Y262 F10000
 G1 Y264 F10000
 G4 P70 ; pause at end of o (70ms)
 
+G4 P1000 ; 1s dwell at mid-routine (after o-shape)
+
 ; square
-G1 X70 Y263 F10000
-G1 Y265 F10000
-G1 X100 Y265 F10000
-G1 Y263 F10000
-G1 X70 Y263 F10000
+G1 X60 Y262 F10000
+G1 Y266 F10000
+G1 X110 Y266 F10000
+G1 Y262 F10000
+G1 X60 Y262 F10000
 G4 P70 ; pause at end of square (70ms)
 
 ; x-shape
-G1 X70 Y263 F10000
-G1 X100 Y265 F10000
+G1 X60 Y262 F10000
+G1 X110 Y266 F10000
 G1 X85 Y264 F10000
-G4 P100 ; pause at center, most dirty point
-G1 X70 Y265 F10000
-G1 X100 Y263 F10000
+G4 P1000 ; 1s dwell at center scrub point for filament detachment
+G1 X60 Y266 F10000
+G1 X110 Y262 F10000
 G4 P70 ; final pause at the end (70ms)
 ; ==== End NZOSX ================================
 
